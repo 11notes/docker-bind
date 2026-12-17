@@ -1,9 +1,0 @@
-#!/bin/ash
-  if [ ! -f "/bind/var/root.db" ]; then
-    eleven log debug "no root db found, using IP of a.root"
-    ROOT_DB_NS=198.41.0.4
-  else
-    ROOT_DB_NS=a.root-servers.net
-  fi
-
-  /opt/bind/bin/dig +bufsize=1200 +norec NS . @${ROOT_DB_NS} | egrep -v ';|^$' | egrep -v '\S.+AAAA.+|^$' | sort > /bind/var/root.db
